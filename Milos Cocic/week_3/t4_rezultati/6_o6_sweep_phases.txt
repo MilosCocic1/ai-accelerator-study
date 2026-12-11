@@ -1,0 +1,134 @@
+# ćelija:
+!python -m pytest -q test_bench.py          # 16 passed
+!python tile_sweep.py                        # ~5 min: 44 konfiguracije × 2 oblika (2048³ i 1120²×2048)
+!python o6_phases.py                         # ~2 min: hladan start, faze, dtype, eager vs compile
+
+# izlaz (Colab T4, 2026-12-09):
+................                                                         [100%]
+16 passed in 1.01s
+44 konfiguracija iz sweep_space_fp32.json | Tesla T4
+
+=== M=2048 N=2048 K=2048 | zagrevanje: cuBLAS smiren posle 46 poziva (prvi 9.03 ms, steady 4.42 ms)
+ 32x32 x16 w2:  2.06 TF | Triton/cuBLAS 1.84 (p10 1.70 / p90 1.97) | takt 1125 (cuBLAS 802) MHz | 36% vrha | JIT 2822 ms | model q 99%
+ 32x32 x16 w4:  2.07 TF | Triton/cuBLAS 2.19 (p10 2.05 / p90 2.33) | takt 1140 (cuBLAS 840) MHz | 35% vrha | JIT 206 ms | model q 99%
+ 32x32 x16 w8:  1.61 TF | Triton/cuBLAS 2.96 (p10 2.74 / p90 3.19) | takt 1260 (cuBLAS 975) MHz | 25% vrha | JIT 176 ms | model q 99%
+ 32x32 x32 w2:  2.19 TF | Triton/cuBLAS 1.97 (p10 1.92 / p90 2.02) | takt 1155 (cuBLAS 938) MHz | 37% vrha | JIT 319 ms | model q 99%
+ 32x32 x32 w4:  2.12 TF | Triton/cuBLAS 2.09 (p10 2.04 / p90 2.13) | takt 1140 (cuBLAS 930) MHz | 36% vrha | JIT 277 ms | model q 99%
+ 32x32 x32 w8:  1.73 TF | Triton/cuBLAS 2.67 (p10 2.44 / p90 2.91) | takt 1260 (cuBLAS 1050) MHz | 27% vrha | JIT 223 ms | model q 99%
+ 32x64 x16 w2:  2.92 TF | Triton/cuBLAS 1.29 (p10 1.26 / p90 1.33) | takt 900 (cuBLAS 810) MHz | 63% vrha | JIT 358 ms | model q 98%
+ 32x64 x16 w4:  2.51 TF | Triton/cuBLAS 1.61 (p10 1.59 / p90 1.63) | takt 1035 (cuBLAS 765) MHz | 47% vrha | JIT 244 ms | model q 98%
+ 32x64 x16 w8:  2.19 TF | Triton/cuBLAS 2.02 (p10 1.89 / p90 2.15) | takt 1110 (cuBLAS 892) MHz | 39% vrha | JIT 210 ms | model q 98%
+ 32x64 x32 w2:  3.10 TF | Triton/cuBLAS 1.29 (p10 1.24 / p90 1.33) | takt 945 (cuBLAS 855) MHz | 64% vrha | JIT 711 ms | model q 98%
+ 32x64 x32 w4:  2.58 TF | Triton/cuBLAS 1.62 (p10 1.60 / p90 1.63) | takt 1020 (cuBLAS 945) MHz | 49% vrha | JIT 568 ms | model q 98%
+ 32x64 x32 w8:  2.27 TF | Triton/cuBLAS 1.95 (p10 1.85 / p90 2.04) | takt 1125 (cuBLAS 1020) MHz | 39% vrha | JIT 507 ms | model q 98%
+ 32x128x16 w2:  3.23 TF | Triton/cuBLAS 1.21 (p10 1.19 / p90 1.22) | takt 915 (cuBLAS 795) MHz | 69% vrha | JIT 796 ms | model q 98%
+ 32x128x16 w4:  3.15 TF | Triton/cuBLAS 1.23 (p10 1.22 / p90 1.25) | takt 915 (cuBLAS 795) MHz | 67% vrha | JIT 368 ms | model q 98%
+ 32x128x16 w8:  2.57 TF | Triton/cuBLAS 1.60 (p10 1.55 / p90 1.65) | takt 1035 (cuBLAS 840) MHz | 48% vrha | JIT 241 ms | model q 98%
+ 32x128x32 w4:  3.22 TF | Triton/cuBLAS 1.17 (p10 1.13 / p90 1.21) | takt 938 (cuBLAS 788) MHz | 67% vrha | JIT 507 ms | model q 98%
+ 32x128x32 w8:  2.71 TF | Triton/cuBLAS 1.46 (p10 1.45 / p90 1.47) | takt 1058 (cuBLAS 825) MHz | 50% vrha | JIT 333 ms | model q 98%
+ 64x32 x16 w2:  2.40 TF | Triton/cuBLAS 1.62 (p10 1.60 / p90 1.64) | takt 1012 (cuBLAS 825) MHz | 46% vrha | JIT 372 ms | model q 98%
+ 64x32 x16 w4:  2.05 TF | Triton/cuBLAS 2.01 (p10 1.99 / p90 2.04) | takt 1065 (cuBLAS 795) MHz | 38% vrha | JIT 244 ms | model q 98%
+ 64x32 x16 w8:  1.98 TF | Triton/cuBLAS 2.07 (p10 2.00 / p90 2.14) | takt 1005 (cuBLAS 840) MHz | 39% vrha | JIT 213 ms | model q 98%
+ 64x32 x32 w2:  2.55 TF | Triton/cuBLAS 1.53 (p10 1.52 / p90 1.54) | takt 1005 (cuBLAS 795) MHz | 50% vrha | JIT 498 ms | model q 98%
+ 64x32 x32 w4:  2.21 TF | Triton/cuBLAS 1.81 (p10 1.74 / p90 1.88) | takt 1095 (cuBLAS 840) MHz | 39% vrha | JIT 325 ms | model q 98%
+ 64x32 x32 w8:  2.19 TF | Triton/cuBLAS 1.99 (p10 1.87 / p90 2.10) | takt 1080 (cuBLAS 1020) MHz | 40% vrha | JIT 490 ms | model q 98%
+ 64x64 x16 w2:  3.26 TF | Triton/cuBLAS 1.18 (p10 1.18 / p90 1.19) | takt 840 (cuBLAS 825) MHz | 76% vrha | JIT 1006 ms | model q 98%
+ 64x64 x16 w4:  3.11 TF | Triton/cuBLAS 1.20 (p10 1.18 / p90 1.21) | takt 870 (cuBLAS 765) MHz | 70% vrha | JIT 639 ms | model q 98%
+ 64x64 x16 w8:  2.57 TF | Triton/cuBLAS 1.50 (p10 1.50 / p90 1.50) | takt 982 (cuBLAS 780) MHz | 51% vrha | JIT 265 ms | model q 98%
+ 64x64 x32 w2:  3.20 TF | Triton/cuBLAS 1.22 (p10 1.18 / p90 1.25) | takt 922 (cuBLAS 810) MHz | 68% vrha | JIT 1061 ms | model q 98%
+ 64x64 x32 w4:  3.27 TF | Triton/cuBLAS 1.15 (p10 1.14 / p90 1.15) | takt 885 (cuBLAS 765) MHz | 72% vrha | JIT 534 ms | model q 98%
+ 64x64 x32 w8:  2.72 TF | Triton/cuBLAS 1.44 (p10 1.44 / p90 1.44) | takt 1028 (cuBLAS 795) MHz | 52% vrha | JIT 342 ms | model q 98%
+ 64x128x16 w4:  3.56 TF | Triton/cuBLAS 1.13 (p10 1.10 / p90 1.17) | takt 885 (cuBLAS 780) MHz | 79% vrha | JIT 598 ms | model q 98%
+ 64x128x16 w8:  3.35 TF | Triton/cuBLAS 1.10 (p10 1.10 / p90 1.11) | takt 915 (cuBLAS 780) MHz | 72% vrha | JIT 366 ms | model q 98%
+ 64x128x32 w4:  3.62 TF | Triton/cuBLAS 1.09 (p10 1.06 / p90 1.11) | takt 968 (cuBLAS 750) MHz | 73% vrha | JIT 1092 ms | model q 98%
+ 64x128x32 w8:  3.43 TF | Triton/cuBLAS 1.22 (p10 1.13 / p90 1.30) | takt 945 (cuBLAS 825) MHz | 71% vrha | JIT 543 ms | model q 98%
+128x32 x16 w2:  2.55 TF | Triton/cuBLAS 1.48 (p10 1.46 / p90 1.49) | takt 900 (cuBLAS 795) MHz | 55% vrha | JIT 960 ms | model q 98%
+128x32 x16 w4:  2.35 TF | Triton/cuBLAS 1.61 (p10 1.60 / p90 1.62) | takt 945 (cuBLAS 765) MHz | 49% vrha | JIT 635 ms | model q 98%
+128x32 x16 w8:  2.03 TF | Triton/cuBLAS 1.96 (p10 1.92 / p90 2.00) | takt 1020 (cuBLAS 780) MHz | 39% vrha | JIT 440 ms | model q 98%
+128x32 x32 w4:  2.56 TF | Triton/cuBLAS 1.50 (p10 1.48 / p90 1.51) | takt 990 (cuBLAS 855) MHz | 50% vrha | JIT 513 ms | model q 98%
+128x32 x32 w8:  2.17 TF | Triton/cuBLAS 1.88 (p10 1.80 / p90 1.97) | takt 1065 (cuBLAS 945) MHz | 40% vrha | JIT 358 ms | model q 98%
+128x64 x16 w4:  3.33 TF | Triton/cuBLAS 1.09 (p10 1.04 / p90 1.14) | takt 870 (cuBLAS 742) MHz | 75% vrha | JIT 566 ms | model q 98%
+128x64 x16 w8:  3.28 TF | Triton/cuBLAS 1.11 (p10 1.07 / p90 1.15) | takt 908 (cuBLAS 750) MHz | 71% vrha | JIT 386 ms | model q 98%
+128x64 x32 w4:  3.57 TF | Triton/cuBLAS 1.12 (p10 1.06 / p90 1.17) | takt 915 (cuBLAS 810) MHz | 76% vrha | JIT 1039 ms | model q 98%
+128x64 x32 w8:  3.42 TF | Triton/cuBLAS 1.14 (p10 1.10 / p90 1.18) | takt 900 (cuBLAS 788) MHz | 74% vrha | JIT 505 ms | model q 98%
+128x128x16 w8:  3.51 TF | Triton/cuBLAS 1.28 (p10 1.18 / p90 1.39) | takt 1020 (cuBLAS 735) MHz | 67% vrha | JIT 547 ms | model q 91%
+128x128x32 w8:  3.72 TF | Triton/cuBLAS 1.11 (p10 1.03 / p90 1.18) | takt 982 (cuBLAS 840) MHz | 74% vrha | JIT 986 ms | model q 91%
+
+najboljih 5 za M=N=2048 (odnos Triton/cuBLAS, manje = bolje):
+   64x128x32 w4: 1.09 (3.62 TF, 2 CTA/SM, AI 21.3, model q 98%)
+   128x64x16 w4: 1.09 (3.33 TF, 2 CTA/SM, AI 21.3, model q 98%)
+   64x128x16 w8: 1.10 (3.35 TF, 2 CTA/SM, AI 21.3, model q 98%)
+   128x128x32 w8: 1.11 (3.72 TF, 1 CTA/SM, AI 32.0, model q 91%)
+   128x64x16 w8: 1.11 (3.28 TF, 2 CTA/SM, AI 21.3, model q 98%)
+
+=== M=1120 N=1120 K=2048 | zagrevanje: cuBLAS smiren posle 57 poziva (prvi 0.99 ms, steady 1.42 ms)
+ 32x32 x16 w2:  1.85 TF | Triton/cuBLAS 2.48 (p10 2.40 / p90 2.57) | takt 1050 (cuBLAS 1042) MHz | 34% vrha | JIT 4 ms | model q 99%
+ 32x32 x16 w4:  1.91 TF | Triton/cuBLAS 2.43 (p10 2.36 / p90 2.51) | takt 1050 (cuBLAS 1065) MHz | 36% vrha | JIT 3 ms | model q 99%
+ 32x32 x16 w8:  1.43 TF | Triton/cuBLAS 3.46 (p10 3.45 / p90 3.47) | takt 1095 (cuBLAS 1215) MHz | 25% vrha | JIT 4 ms | model q 99%
+ 32x32 x32 w2:  1.88 TF | Triton/cuBLAS 2.38 (p10 2.35 / p90 2.40) | takt 1020 (cuBLAS 1050) MHz | 36% vrha | JIT 3 ms | model q 99%
+ 32x32 x32 w4:  2.00 TF | Triton/cuBLAS 2.25 (p10 2.19 / p90 2.31) | takt 1058 (cuBLAS 1080) MHz | 37% vrha | JIT 3 ms | model q 99%
+ 32x32 x32 w8:  1.58 TF | Triton/cuBLAS 3.05 (p10 3.02 / p90 3.08) | takt 1178 (cuBLAS 1042) MHz | 26% vrha | JIT 4 ms | model q 99%
+ 32x64 x16 w2:  2.84 TF | Triton/cuBLAS 1.35 (p10 1.34 / p90 1.36) | takt 900 (cuBLAS 908) MHz | 62% vrha | JIT 2 ms | model q 96%
+ 32x64 x16 w4:  2.23 TF | Triton/cuBLAS 1.84 (p10 1.83 / p90 1.85) | takt 900 (cuBLAS 960) MHz | 48% vrha | JIT 3 ms | model q 96%
+ 32x64 x16 w8:  1.89 TF | Triton/cuBLAS 2.22 (p10 2.20 / p90 2.25) | takt 975 (cuBLAS 975) MHz | 38% vrha | JIT 3 ms | model q 96%
+ 32x64 x32 w2:  2.84 TF | Triton/cuBLAS 1.49 (p10 1.46 / p90 1.51) | takt 960 (cuBLAS 975) MHz | 58% vrha | JIT 2 ms | model q 96%
+ 32x64 x32 w4:  2.53 TF | Triton/cuBLAS 1.70 (p10 1.65 / p90 1.75) | takt 990 (cuBLAS 1035) MHz | 50% vrha | JIT 2 ms | model q 96%
+ 32x64 x32 w8:  1.97 TF | Triton/cuBLAS 2.25 (p10 2.20 / p90 2.30) | takt 990 (cuBLAS 1035) MHz | 39% vrha | JIT 3 ms | model q 96%
+ 32x128x16 w2:  2.88 TF | Triton/cuBLAS 1.34 (p10 1.33 / p90 1.34) | takt 862 (cuBLAS 922) MHz | 65% vrha | JIT 2 ms | model q 96%
+ 32x128x16 w4:  2.87 TF | Triton/cuBLAS 1.34 (p10 1.34 / p90 1.34) | takt 878 (cuBLAS 908) MHz | 64% vrha | JIT 2 ms | model q 96%
+ 32x128x16 w8:  2.28 TF | Triton/cuBLAS 1.80 (p10 1.78 / p90 1.82) | takt 885 (cuBLAS 960) MHz | 50% vrha | JIT 2 ms | model q 96%
+ 32x128x32 w4:  2.85 TF | Triton/cuBLAS 1.38 (p10 1.34 / p90 1.43) | takt 870 (cuBLAS 915) MHz | 64% vrha | JIT 2 ms | model q 96%
+ 32x128x32 w8:  2.36 TF | Triton/cuBLAS 1.77 (p10 1.74 / p90 1.80) | takt 915 (cuBLAS 975) MHz | 50% vrha | JIT 2 ms | model q 96%
+ 64x32 x16 w2:  2.18 TF | Triton/cuBLAS 1.89 (p10 1.88 / p90 1.90) | takt 938 (cuBLAS 960) MHz | 46% vrha | JIT 2 ms | model q 96%
+ 64x32 x16 w4:  1.81 TF | Triton/cuBLAS 2.38 (p10 2.36 / p90 2.40) | takt 945 (cuBLAS 1020) MHz | 37% vrha | JIT 3 ms | model q 96%
+ 64x32 x16 w8:  1.80 TF | Triton/cuBLAS 2.46 (p10 2.44 / p90 2.49) | takt 930 (cuBLAS 1035) MHz | 38% vrha | JIT 3 ms | model q 96%
+ 64x32 x32 w2:  2.31 TF | Triton/cuBLAS 1.88 (p10 1.85 / p90 1.91) | takt 960 (cuBLAS 998) MHz | 47% vrha | JIT 2 ms | model q 96%
+ 64x32 x32 w4:  1.95 TF | Triton/cuBLAS 2.37 (p10 2.35 / p90 2.39) | takt 975 (cuBLAS 1080) MHz | 39% vrha | JIT 3 ms | model q 96%
+ 64x32 x32 w8:  1.89 TF | Triton/cuBLAS 2.35 (p10 2.27 / p90 2.43) | takt 968 (cuBLAS 990) MHz | 38% vrha | JIT 3 ms | model q 96%
+ 64x64 x16 w2:  2.86 TF | Triton/cuBLAS 1.46 (p10 1.46 / p90 1.46) | takt 915 (cuBLAS 982) MHz | 61% vrha | JIT 2 ms | model q 85%
+ 64x64 x16 w4:  2.61 TF | Triton/cuBLAS 1.46 (p10 1.45 / p90 1.47) | takt 848 (cuBLAS 900) MHz | 60% vrha | JIT 2 ms | model q 85%
+ 64x64 x16 w8:  2.17 TF | Triton/cuBLAS 1.92 (p10 1.90 / p90 1.93) | takt 900 (cuBLAS 960) MHz | 47% vrha | JIT 2 ms | model q 85%
+ 64x64 x32 w2:  2.66 TF | Triton/cuBLAS 1.59 (p10 1.57 / p90 1.61) | takt 915 (cuBLAS 975) MHz | 57% vrha | JIT 2 ms | model q 85%
+ 64x64 x32 w4:  2.73 TF | Triton/cuBLAS 1.41 (p10 1.39 / p90 1.43) | takt 848 (cuBLAS 930) MHz | 63% vrha | JIT 2 ms | model q 85%
+ 64x64 x32 w8:  2.30 TF | Triton/cuBLAS 1.80 (p10 1.79 / p90 1.82) | takt 915 (cuBLAS 1005) MHz | 49% vrha | JIT 2 ms | model q 85%
+ 64x128x16 w4:  2.84 TF | Triton/cuBLAS 1.47 (p10 1.45 / p90 1.49) | takt 900 (cuBLAS 982) MHz | 62% vrha | JIT 2 ms | model q 77%
+ 64x128x16 w8:  2.76 TF | Triton/cuBLAS 1.55 (p10 1.52 / p90 1.58) | takt 922 (cuBLAS 990) MHz | 58% vrha | JIT 2 ms | model q 77%
+ 64x128x32 w4:  2.80 TF | Triton/cuBLAS 1.50 (p10 1.47 / p90 1.53) | takt 870 (cuBLAS 975) MHz | 63% vrha | JIT 2 ms | model q 77%
+ 64x128x32 w8:  2.70 TF | Triton/cuBLAS 1.56 (p10 1.55 / p90 1.58) | takt 885 (cuBLAS 960) MHz | 60% vrha | JIT 2 ms | model q 77%
+128x32 x16 w2:  2.49 TF | Triton/cuBLAS 1.70 (p10 1.66 / p90 1.73) | takt 922 (cuBLAS 945) MHz | 53% vrha | JIT 2 ms | model q 96%
+128x32 x16 w4:  2.18 TF | Triton/cuBLAS 1.88 (p10 1.85 / p90 1.90) | takt 915 (cuBLAS 990) MHz | 47% vrha | JIT 2 ms | model q 96%
+128x32 x16 w8:  1.91 TF | Triton/cuBLAS 2.29 (p10 2.25 / p90 2.33) | takt 968 (cuBLAS 1012) MHz | 39% vrha | JIT 3 ms | model q 96%
+128x32 x32 w4:  2.42 TF | Triton/cuBLAS 1.77 (p10 1.76 / p90 1.78) | takt 922 (cuBLAS 1005) MHz | 51% vrha | JIT 2 ms | model q 96%
+128x32 x32 w8:  1.96 TF | Triton/cuBLAS 2.34 (p10 2.27 / p90 2.41) | takt 960 (cuBLAS 1020) MHz | 40% vrha | JIT 3 ms | model q 96%
+128x64 x16 w4:  2.67 TF | Triton/cuBLAS 1.53 (p10 1.53 / p90 1.54) | takt 870 (cuBLAS 990) MHz | 60% vrha | JIT 2 ms | model q 77%
+128x64 x16 w8:  2.62 TF | Triton/cuBLAS 1.60 (p10 1.57 / p90 1.64) | takt 908 (cuBLAS 952) MHz | 56% vrha | JIT 2 ms | model q 77%
+128x64 x32 w4:  2.84 TF | Triton/cuBLAS 1.52 (p10 1.47 / p90 1.57) | takt 930 (cuBLAS 1005) MHz | 60% vrha | JIT 2 ms | model q 77%
+128x64 x32 w8:  2.73 TF | Triton/cuBLAS 1.52 (p10 1.46 / p90 1.57) | takt 900 (cuBLAS 975) MHz | 59% vrha | JIT 2 ms | model q 77%
+128x128x16 w8:  2.46 TF | Triton/cuBLAS 1.97 (p10 1.92 / p90 2.01) | takt 1050 (cuBLAS 0) MHz | 46% vrha | JIT 2 ms | model q 64%
+128x128x32 w8:  2.60 TF | Triton/cuBLAS 1.77 (p10 1.76 / p90 1.78) | takt 938 (cuBLAS 1125) MHz | 54% vrha | JIT 2 ms | model q 64%
+
+najboljih 5 za M=N=1120 (odnos Triton/cuBLAS, manje = bolje):
+   32x128x16 w2: 1.34 (2.88 TF, 4 CTA/SM, AI 12.8, model q 96%)
+   32x128x16 w4: 1.34 (2.87 TF, 4 CTA/SM, AI 12.8, model q 96%)
+   32x64x16 w2: 1.35 (2.84 TF, 8 CTA/SM, AI 10.7, model q 96%)
+   32x128x32 w4: 1.38 (2.85 TF, 3 CTA/SM, AI 12.8, model q 96%)
+   64x64x32 w4: 1.41 (2.73 TF, 3 CTA/SM, AI 16.0, model q 85%)
+
+sačuvano: tile_sweep_results.json
+hladan start (novi proces): setup 2509 ms | prvi matmul 17.8 ms | drugi 6.12 ms
+
+dtype     način     prvi poziv  settle    warmup  steady median     TF
+float32   eager            7 ms      25   165.4 ms       4.431 ms   3.88   (rel. greška 0.0e+00)
+W1209 16:33:19.027000 11564 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+float32   compile       6531 ms      33   212.0 ms       4.125 ms   4.17   (rel. greška 6.7e-08)
+float16   eager          167 ms      45    42.7 ms       0.868 ms  19.80   (rel. greška 5.1e-04)
+float16   compile       1291 ms      65    58.8 ms       0.785 ms  21.88   (rel. greška 4.8e-04)
+bfloat16  eager           19 ms      75   596.9 ms       7.823 ms   2.20   (rel. greška 3.7e-03)
+/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py:3403: UserWarning: Tesla T4 does not support bfloat16 compilation natively, skipping
+  warnings.warn(
+bfloat16  compile        202 ms      36   268.2 ms       8.165 ms   2.10   (rel. greška 3.7e-03)
+
+eager (A) naspram compile (B), naizmenično, takt PO VARIJANTI:
+  float32   compile/eager = 1.00 (p10 0.99 / p90 1.00) | eager 885 MHz / 67 W | compile 885 MHz / 67 W
+  float16   compile/eager = 1.01 (p10 0.99 / p90 1.06) | eager 675 MHz / 67 W | compile 675 MHz / 67 W
+  bfloat16  compile/eager = 1.00 (p10 0.99 / p90 1.00) | eager 735 MHz / 67 W | compile 735 MHz / 67 W

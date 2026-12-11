@@ -1,0 +1,22 @@
+# ćelija:
+import sys, torch
+sys.path.append("/content/drive/MyDrive/accel_study/week_2/ai_task")   # trace_map.py iz Nedelje 2
+from trace_map import profile_callable
+
+for K in (4096, 16384):
+    a = torch.rand(256, K, device="cuda"); b = torch.rand(K, 256, device="cuda")
+    ref = torch.matmul(a, b)
+    diff = sum(not torch.equal(torch.matmul(a, b), ref) for _ in range(50))
+    rows, s, _ = profile_callable(lambda: torch.matmul(a, b), warmup=3, steps=1,
+                                  trace_path=f"/content/splitk_{K}.json")
+    print(f"K={K}: bit-razlika u {diff}/50 pokretanja")
+    for r in rows:
+        print(f"   {r.device_op[:45]:45s} grid={r.grid} block={r.block} {r.dur_us:.1f} us")
+
+# izlaz (Colab T4, 2026-12-09):
+K=4096: bit-razlika u 0/50 pokretanja
+   volta_sgemm_128x64_nn                         grid=[2, 4, 5] block=[128, 1, 1] 213.0 us
+   void cublasLt::splitKreduce_kernel<32, 16, in grid=[8, 16, 1] block=[32, 16, 1] 9.2 us
+K=16384: bit-razlika u 0/50 pokretanja
+   Memset (Device)                               grid=None block=None 0.6 us
+   volta_sgemm_128x64_nn                         grid=[2, 4, 10] block=[128, 1, 1] 794.1 us

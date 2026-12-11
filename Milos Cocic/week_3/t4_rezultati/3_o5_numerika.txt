@@ -1,0 +1,27 @@
+# ćelija:
+!python -m pytest -q test_numerika.py test_tiled.py test_bench.py
+!python o5_t4.py
+
+# izlaz (Colab T4, 2026-12-09):
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+............                                                             [100%]
+156 passed in 43.84s
+1) FP32: greška/(|A||B|) u jedinicama u_fp32 (median / max) i max greška/granica
+     K     podaci |               Triton 64x64 |                     cuBLAS
+    64      randn |   0.23    4.41  g/gr 0.068 |   0.23    4.41  g/gr 0.068 |
+    64  uniform>0 |   1.28    8.41  g/gr 0.129 |   1.28    8.41  g/gr 0.129 |
+   256      randn |   0.23    4.81  g/gr 0.019 |   0.12    0.99  g/gr 0.004 |
+   256  uniform>0 |   2.46   15.60  g/gr 0.061 |   0.56    3.34  g/gr 0.013 |
+  1024      randn |   0.23    4.49  g/gr 0.004 |   0.13    1.42  g/gr 0.001 |
+  1024  uniform>0 |   4.85   35.97  g/gr 0.035 |   1.15    7.37  g/gr 0.007 |
+  4096      randn |   0.23    4.77  g/gr 0.001 |   0.13    1.24  g/gr 0.000 |
+  4096  uniform>0 |   9.61   64.12  g/gr 0.016 |   2.15   15.21  g/gr 0.004 |
+ 16384      randn |   0.23    5.06  g/gr 0.000 |   0.10    0.82  g/gr 0.000 |
+ 16384  uniform>0 |  18.98  134.16  g/gr 0.008 |   2.18   18.50  g/gr 0.001 |
+
+2) FP16 ulazi: akumulacija (izlaz FP32) naspram ukupno (izlaz FP16), max greška/(|A||B|)
+   K=   64: akumulacija 2.6e-07 | ukupno Triton 2.9e-04 (g/gr 0.97) | cuBLAS 2.9e-04 (g/gr 0.97)
+   K=  256: akumulacija 2.8e-07 | ukupno Triton 1.8e-04 (g/gr 0.89) | cuBLAS 1.8e-04 (g/gr 0.89)
+   K= 1024: akumulacija 2.7e-07 | ukupno Triton 9.0e-05 (g/gr 0.56) | cuBLAS 9.9e-05 (g/gr 0.71)
+   K= 2048: akumulacija 3.0e-07 | ukupno Triton 4.8e-05 (g/gr 0.27) | cuBLAS 7.0e-05 (g/gr 0.41)

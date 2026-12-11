@@ -1,0 +1,57 @@
+# ćelija:
+!python -m pytest -q test_bench.py   # očekuješ 13 passed
+!python o3_ptx.py                     # da li TVOJ Colab Triton (verzija!) daje isto: mma.sync=0 za sm_75?
+!python o3_t4b.py                     # FP16 vs FP16 UPCAST vs FP32, ABBA, takt TOKOM merenja
+!python o3_t4.py                      # ponovo, sa ispravnim stanjem takta (opciono)
+
+# izlaz (Colab T4, 2026-12-09):
+.............                                                            [100%]
+13 passed in 1.07s
+triton 3.8.0
+sm_75 fp16: mma.sync=   0  fma.rn.f32= 1024  ttgir layouti=['blocked', 'dot_op', 'slice', 'swizzled_shared']
+sm_75 fp32: mma.sync=   0  fma.rn.f32= 1024  ttgir layouti=['blocked', 'dot_op', 'slice', 'swizzled_shared']
+sm_80 fp16: mma.sync=  16  fma.rn.f32=    0  ttgir layouti=['blocked', 'dot_op', 'nvidia_mma', 'slice', 'swizzled_shared']
+sm_80 fp32: mma.sync=   0  fma.rn.f32= 1024  ttgir layouti=['blocked', 'dot_op', 'slice', 'swizzled_shared']
+triton 3.8.0 | torch 2.14.1+cu130
+FP16 tl.dot              max|err|/(|A||B|) = 5.1e-05
+FP16 UPCAST->FP32 dot    max|err|/(|A||B|) = 5.1e-05
+FP32 tl.dot              max|err|/(|A||B|) = 3.5e-07
+
+A = FP16 tl.dot  |  B = FP16 UPCAST->FP32 dot
+FP16 tl.dot                  median   16.706 ms  (p10 16.694 / p90 16.729, n=12)    1.03 TF
+FP16 UPCAST->FP32 dot        median    4.230 ms  (p10 4.180 / p90 4.333, n=12)    4.06 TF
+odnos B/A: median 0.25
+stanje tokom merenja (n=31): takt 1005/1305/1320 MHz (min/med/max), snaga 57.4/69.2/71.0 W, throttle {'0x0000000000000004': 31}
+
+A = FP16 tl.dot  |  B = FP32 tl.dot
+FP16 tl.dot                  median   16.736 ms  (p10 16.719 / p90 16.763, n=12)    1.03 TF
+FP32 tl.dot                  median    4.649 ms  (p10 4.526 / p90 4.658, n=12)    3.70 TF
+odnos B/A: median 0.28
+stanje tokom merenja (n=32): takt 990/1260/1305 MHz (min/med/max), snaga 63.3/68.7/82.6 W, throttle {'0x0000000000000004': 32}
+Tesla T4 | CC (7, 5) | stanje: {'sm_mhz': 360.0, 'max_sm_mhz': 1590.0, 'power_w': 29.53, 'power_limit_w': 70.0, 'temp_c': 52.0, 'throttle': '0x0000000000000001'}
+torch.float32  M=  64 N=  64 K=  64: max|err|/(|A||B|) Triton 1.8e-07  cuBLAS 8.5e-08
+torch.float32  M=1000 N=1000 K=1000: max|err|/(|A||B|) Triton 3.3e-07  cuBLAS 1.0e-07
+torch.float32  M=   1 N=4096 K= 257: max|err|/(|A||B|) Triton 1.8e-07  cuBLAS 1.2e-07
+torch.float32  M= 333 N=  77 K=1025: max|err|/(|A||B|) Triton 2.3e-07  cuBLAS 6.1e-08
+torch.float32  M=2048 N=2048 K=2048: max|err|/(|A||B|) Triton 4.1e-07  cuBLAS 2.2e-07
+torch.float16  M=  64 N=  64 K=  64: max|err|/(|A||B|) Triton 2.1e-04  cuBLAS 2.1e-04
+torch.float16  M=1000 N=1000 K=1000: max|err|/(|A||B|) Triton 9.4e-05  cuBLAS 9.5e-05
+torch.float16  M=   1 N=4096 K= 257: max|err|/(|A||B|) Triton 9.7e-05  cuBLAS 9.7e-05
+torch.float16  M= 333 N=  77 K=1025: max|err|/(|A||B|) Triton 5.0e-05  cuBLAS 8.0e-05
+torch.float16  M=2048 N=2048 K=2048: max|err|/(|A||B|) Triton 5.1e-05  cuBLAS 5.1e-05
+
+prvi poziv (JIT) 128x64x32: 1350 ms
+
+torch.float16  n=2048
+cuBLAS (A)                   median    0.535 ms  (p10 0.489 / p90 0.915, n=16)   32.13 TF
+Triton 64x64x32 (B)          median   16.644 ms  (p10 16.639 / p90 16.656, n=16)    1.03 TF
+stanje tokom merenja (n=56): takt 660/1222/1245 MHz (min/med/max), snaga 61.8/68.0/97.9 W, throttle {'0x0000000000000004': 56}
+odnos Triton/cuBLAS: median 24.48 (p10 23.23 / p90 28.13)
+
+torch.float32  n=2048
+cuBLAS (A)                   median    4.806 ms  (p10 4.773 / p90 4.829, n=16)    3.57 TF
+Triton 64x64x32 (B)          median    5.109 ms  (p10 5.104 / p90 5.137, n=16)    3.36 TF
+stanje tokom merenja (n=33): takt 720/840/930 MHz (min/med/max), snaga 63.4/68.1/69.7 W, throttle {'0x0000000000000004': 33}
+odnos Triton/cuBLAS: median 1.06 (p10 1.06 / p90 1.07)
+  cuBLAS: 3.57 TF = 83% FP32 vrha na 840 MHz (4.30 TF)
+  Triton: 3.36 TF = 78% FP32 vrha na 840 MHz (4.30 TF)

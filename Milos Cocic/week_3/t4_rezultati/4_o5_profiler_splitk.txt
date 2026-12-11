@@ -1,0 +1,13 @@
+# ćelija:
+import torch
+from torch.profiler import profile, ProfilerActivity
+for K in (4096, 16384):
+    a = torch.rand(256, K, device="cuda"); b = torch.rand(K, 256, device="cuda")
+    torch.matmul(a, b); torch.cuda.synchronize()                 # warmup van profilisanja
+    with profile(activities=[ProfilerActivity.CUDA]) as p:
+        torch.matmul(a, b); torch.cuda.synchronize()
+    print(K, [e.key for e in p.key_averages() if e.device_type.name == "CUDA"])
+
+# izlaz (Colab T4, 2026-12-09):
+4096 ['volta_sgemm_128x64_nn', 'void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, false, float, float, float, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, float const*, float*, float*, float const*, float const*, float const*, float const*, float*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)']
+16384 ['Memset (Device)', 'volta_sgemm_128x64_nn']

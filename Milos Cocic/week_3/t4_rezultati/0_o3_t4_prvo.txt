@@ -1,0 +1,38 @@
+# ćelija:
+from google.colab import drive; drive.mount('/content/drive')
+%cd /content/drive/MyDrive/accel_study/week_3
+!python -m pytest -q test_bench.py
+!python o3_t4.py
+
+# izlaz (Colab T4, 2026-12-09):
+Mounted at /content/drive
+/content/drive/MyDrive/accel_study/week_3
+.............                                                            [100%]
+13 passed in 2.11s
+Tesla T4 | CC (7, 5) | stanje: {'sm_mhz': 300.0, 'max_sm_mhz': 1590.0, 'power_w': 10.13, 'power_limit_w': 70.0, 'temp_c': 39.0, 'throttle': '0x0000000000000001'}
+torch.float32  M=  64 N=  64 K=  64: max|err|/(|A||B|) Triton 1.8e-07  cuBLAS 8.5e-08
+torch.float32  M=1000 N=1000 K=1000: max|err|/(|A||B|) Triton 3.3e-07  cuBLAS 1.0e-07
+torch.float32  M=   1 N=4096 K= 257: max|err|/(|A||B|) Triton 1.8e-07  cuBLAS 1.2e-07
+torch.float32  M= 333 N=  77 K=1025: max|err|/(|A||B|) Triton 2.3e-07  cuBLAS 6.1e-08
+torch.float32  M=2048 N=2048 K=2048: max|err|/(|A||B|) Triton 4.1e-07  cuBLAS 2.2e-07
+torch.float16  M=  64 N=  64 K=  64: max|err|/(|A||B|) Triton 2.1e-04  cuBLAS 2.1e-04
+torch.float16  M=1000 N=1000 K=1000: max|err|/(|A||B|) Triton 9.4e-05  cuBLAS 9.5e-05
+torch.float16  M=   1 N=4096 K= 257: max|err|/(|A||B|) Triton 9.7e-05  cuBLAS 9.7e-05
+torch.float16  M= 333 N=  77 K=1025: max|err|/(|A||B|) Triton 5.0e-05  cuBLAS 8.0e-05
+torch.float16  M=2048 N=2048 K=2048: max|err|/(|A||B|) Triton 5.1e-05  cuBLAS 5.1e-05
+
+prvi poziv (JIT) 128x64x32: 1373 ms
+
+torch.float16  n=2048
+cuBLAS (A)                   median    0.517 ms  (p10 0.443 / p90 0.959, n=16)   33.26 TF
+Triton 64x64x32 (B)          median   16.658 ms  (p10 16.652 / p90 16.665, n=16)    1.03 TF
+stanje tokom merenja (n=56): takt 555/1320/1365 MHz (min/med/max), snaga 58.8/69.0/94.3 W, throttle {'0x0000000000000004': 56}
+odnos Triton/cuBLAS: median 25.11 (p10 23.19 / p90 33.05)
+
+torch.float32  n=2048
+cuBLAS (A)                   median    4.450 ms  (p10 4.428 / p90 4.479, n=16)    3.86 TF
+Triton 64x64x32 (B)          median    4.804 ms  (p10 4.750 / p90 4.851, n=16)    3.58 TF
+stanje tokom merenja (n=30): takt 780/938/1005 MHz (min/med/max), snaga 63.0/68.5/72.8 W, throttle {'0x0000000000000004': 30}
+odnos Triton/cuBLAS: median 1.08 (p10 1.07 / p90 1.08)
+  cuBLAS: 3.86 TF = 80% FP32 vrha na 938 MHz (4.80 TF)
+  Triton: 3.58 TF = 74% FP32 vrha na 938 MHz (4.80 TF)
