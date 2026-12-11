@@ -72,10 +72,12 @@ When you report measurements, say where and how they were taken: device, library
 The author is already visible in the commit history, so the message only says **what** changed and **which week** it belongs to:
 
 ```
-<type>:[Week N] <short description>
+<type>: [<category>] <short description>
 ```
 
-For several weeks at once use a range, e.g. `[Week 1-3]`.
+- **type**: what kind of change it is (see the table below).
+- **category**: what the change belongs to, in square brackets. For your weekly work this is `[Learning documents]`.
+- **short description**: starts with a verb (`add`, `update`, `fix`, `remove`) and says which week(s).
 
 | Type | When |
 |---|---|
@@ -85,15 +87,7 @@ For several weeks at once use a range, e.g. `[Week 1-3]`.
 | `test` | adding or changing tests |
 | `chore` | housekeeping (`.gitignore`, folder structure) |
 
-Examples:
-
-```
-docs:[Week 1-3] add material for week 1 - week 3
-feat:[Week 4] stable softmax with tests
-fix:[Week 2] benchmark now excludes warmup
-```
-
-Changes that are not tied to a week (e.g. `.gitignore`, this README) go without the tag: `chore: update .gitignore`.
+Changes that are not part of anyone's weekly work (e.g. `.gitignore`, this README) go without the category.
 
 Keep the first line short (under ~70 characters) and do not end it with a period.
 
