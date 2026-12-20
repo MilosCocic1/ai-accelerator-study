@@ -1,0 +1,50 @@
+# Colab Tesla T4, 20.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje i linije profilera. Uklonjeno je i sto je stara verzija skripte pogresno PREPISIVALA: kerneli ispod batch-a 1, i GPU/kernela kod kontrole.
+B) fp32 prefill, batch 4, eager, ms (p50)      host orig / fused   trajanje orig / fused   kraci      GPU orig / fused   kraci
+   slobodan                                 34.40 /  29.72        76.69 /  74.26      3.2%        75.51 /  73.33    2.9%
+   posle decode-a                           33.57 /  28.88        66.83 /  64.16      4.0%          nan /    nan    nan%
+   900 MHz                                  34.56 /  29.35        84.35 /  82.20      2.5%        82.56 /  80.38    2.6%
+   takt original: 945 MHz 68 W
+   kerneli na 900 MHz, original  1158, zbir 82.35 ms (matmul 60.42, F.rms_norm 0.00, ostalo 21.93)
+   takt fused: 930 MHz 67 W
+   kerneli na 900 MHz, fused      853, zbir 80.52 ms (matmul 61.22, F.rms_norm 1.27, ostalo 18.03)
+   presudna mera: kraci 3.2% -> H9 stoji
+
+B) fp32 prefill, batch 1, eager, ms (p50)      host orig / fused   trajanje orig / fused   kraci      GPU orig / fused   kraci
+   slobodan                                 42.56 /  35.81        42.90 /  36.15     15.7%        27.76 /  26.86    3.2%
+   900 MHz                                  46.29 /  35.55        46.57 /  36.04     22.6%        29.44 /  27.96    5.0%
+   takt original: 1380 MHz 69 W
+   takt fused: 1290 MHz 67 W
+
+A) fp32: compile + staticki kes, decode, batch 1
+   original  kompilacija  52.7 s | grafova 1, rms_norm u grafu [0] | prema punom prolazu 9.7e-07
+   fused     kompilacija  39.9 s | grafova 1, rms_norm u grafu [61] | prema punom prolazu 9.7e-07
+                 host   trajanje p50 / p90     GPU  kernela   original / verzija po rundama [p10, p90]
+   original     13.67        13.96 / 20.67    5.68      602   1.000x [1.000, 1.000]
+   fused        13.33        13.64 / 21.81    5.67      602   1.011x [0.958, 1.060]
+   kontrola     13.38        13.69 / 19.00       -        -   1.007x [0.976, 1.296]
+   korak kraci 2.3% -> H8 stoji
+
+B) fp16 prefill, batch 4, eager, ms (p50)      host orig / fused   trajanje orig / fused   kraci      GPU orig / fused   kraci
+   slobodan                                 45.31 /  36.23        45.47 /  36.37     20.0%        25.07 /  21.84   12.9%
+   900 MHz                                  47.22 /  35.98        47.40 /  36.11     23.8%        26.68 /  22.45   15.8%
+   takt original: 1455 MHz 71 W
+   kerneli na 900 MHz, original  1281, zbir 25.95 ms (matmul 11.88, F.rms_norm 0.00, ostalo 14.07)
+   takt fused: 1395 MHz 69 W
+   kerneli na 900 MHz, fused      854, zbir 21.93 ms (matmul 11.90, F.rms_norm 0.86, ostalo 9.17)
+
+B) fp16 prefill, batch 1, eager, ms (p50)      host orig / fused   trajanje orig / fused   kraci      GPU orig / fused   kraci
+   slobodan                                 50.99 /  35.78        51.10 /  35.91     29.7%         9.87 /   8.22   16.7%
+   900 MHz                                  48.29 /  38.22        48.40 /  38.34     20.8%        13.58 /  11.42   15.9%
+   takt original: 1305 MHz 44 W
+   takt fused: 802 MHz 39 W
+
+A) fp16: compile + staticki kes, decode, batch 1
+   original  kompilacija  46.0 s | grafova 1, rms_norm u grafu [0] | prema punom prolazu 2.0e-03
+   fused     kompilacija  42.8 s | grafova 1, rms_norm u grafu [61] | prema punom prolazu 2.0e-03
+                 host   trajanje p50 / p90     GPU  kernela   original / verzija po rundama [p10, p90]
+   original     14.07        14.20 / 21.88    5.23      602   1.000x [1.000, 1.000]
+   fused        13.97        14.13 / 19.08    3.57      602   1.007x [0.970, 1.262]
+   kontrola     14.09        14.23 / 21.41       -        -   1.001x [0.977, 1.148]
+   korak kraci 0.6%
+
+prekidac na kraju: original

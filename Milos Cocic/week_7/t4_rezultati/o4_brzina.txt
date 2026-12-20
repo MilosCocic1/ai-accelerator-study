@@ -1,0 +1,42 @@
+# Colab Tesla T4, 20.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje i linije profilera.
+A) ceo zahtev, ulaz 256, izlaz 32, zahteva po verziji 30; p50 / p90, ms
+                                TTFT             ITL               E2E  decode tok/s  isti tokeni
+fp32 B1 original         36.8 / 48.2     31.0 / 41.9   1012.7 / 1312.6          29.4         100%
+fp32 B1 fused            34.7 / 43.4     26.4 / 37.0    868.5 / 1128.7          34.4         100%
+fp32 B1 kontrola         38.3 / 49.7     30.9 / 40.4   1013.6 / 1307.8          29.9         100%
+fp16 B1 original         37.1 / 45.0     33.1 / 43.4   1084.4 / 1385.4          28.0         100%
+fp16 B1 fused            29.3 / 40.1     26.1 / 35.9    854.5 / 1116.0          35.1         100%
+fp16 B1 kontrola         37.1 / 47.3     33.2 / 44.0   1085.3 / 1419.5          27.8         100%
+fp32 B4 original       104.6 / 124.7     32.4 / 46.6   1130.2 / 1441.3         111.6         100%
+fp32 B4 fused           87.8 / 120.4     27.3 / 37.2    958.2 / 1236.1         134.1         100%
+fp16 B4 original         39.1 / 53.2     34.1 / 45.9   1113.1 / 1445.3         107.4         100%
+fp16 B4 fused            31.3 / 44.8     26.8 / 36.9    890.2 / 1138.1         136.8         100%
+
+   ITL: ubrzanje po rundama, original / verzija: median [p10, p90]
+   fp32 B1 fused      1.169x [1.135, 1.200]
+   fp32 B1 kontrola   1.000x [0.977, 1.016]
+   fp16 B1 fused      1.273x [1.234, 1.324]
+   fp16 B1 kontrola   0.997x [0.974, 1.021]
+   fp32 B4 fused      1.177x [1.150, 1.478]
+   fp16 B4 fused      1.271x [1.235, 1.344]
+   fp32 B1: ITL kraci 14.9%, TTFT 5.9%, E2E 14.2%
+   fp16 B1: ITL kraci 21.2%, TTFT 20.9%, E2E 21.2%
+   fp32 B4: ITL kraci 15.6%, TTFT 16.1%, E2E 15.2%
+   fp16 B4: ITL kraci 21.4%, TTFT 19.9%, E2E 20.0%
+ODLUKA PO ZAPISANOM PRAGU (FP32, batch 1): ITL kraci 14.9% -> NERAZRESENO
+
+B) jedan decode korak, ms
+                        host  trajanje     GPU  GPU udeo  GPU 900 MHz   takt i snaga, eager / graf
+fp32 B1 original       32.12     32.41    6.74       21%         9.65   1590 MHz 49 W / 1590 MHz 69 W
+fp32 B1 fused          27.73     28.06    6.08       22%         8.59   1590 MHz 51 W / 1560 MHz 70 W
+         manje za: host 4.39 ms (14%), GPU 0.66 ms (10%), GPU na 900 MHz 1.07 ms
+fp16 B1 original       32.93     33.02    5.19       16%         7.76   1590 MHz 49 W / 1590 MHz 69 W
+fp16 B1 fused          25.80     25.91    4.16       16%         6.10   1590 MHz 48 W / 1545 MHz 70 W
+         manje za: host 7.12 ms (22%), GPU 1.03 ms (20%), GPU na 900 MHz 1.66 ms
+fp32 B4 original       32.77     33.41    9.72       29%        13.04   1590 MHz 56 W / 1395 MHz 68 W
+fp32 B4 fused          28.27     28.90    8.96       31%        11.80   1590 MHz 59 W / 1350 MHz 68 W
+         manje za: host 4.50 ms (14%), GPU 0.76 ms (8%), GPU na 900 MHz 1.23 ms
+fp16 B4 original       34.40     34.52    5.90       17%         8.73   1590 MHz 50 W / 1575 MHz 68 W
+fp16 B4 fused          26.55     26.67    4.71       18%         6.84   1590 MHz 50 W / 1545 MHz 70 W
+         manje za: host 7.85 ms (23%), GPU 1.19 ms (20%), GPU na 900 MHz 1.88 ms
+prekidac na kraju: original

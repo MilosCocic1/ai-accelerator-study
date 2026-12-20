@@ -1,0 +1,2 @@
+# Colab Tesla T4, 20.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje i linije profilera.
+test_regresija.py (broj kernela 852 / 854 i dtype tezina norme): 4 passed in 3.45s

@@ -1,0 +1,4 @@
+# Colab Tesla T4, 20.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje i linije profilera.
+test_tacnost.py test_norma.py: 57 passed in 1.98s
+test_model.py, fused, FP32:      19 passed in 16.85s
+test_model.py, fused, FP16:      19 passed in 16.21s

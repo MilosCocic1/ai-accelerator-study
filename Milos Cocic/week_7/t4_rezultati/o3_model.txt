@@ -1,0 +1,23 @@
+# Colab Tesla T4, 20.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje i linije profilera.
+fp32: tolerancija 2e-05, perplexity 1e-05
+                     sloj    kanal   logiti  logiti dec       ppl   ppl dec  ishod
+original          1.6e-06  5.6e-06  1.2e-06     1.2e-06  -1.2e-07  -3.4e-07  PROLAZ
+fused             1.7e-06  5.5e-06  1.2e-06     1.2e-06  -1.3e-07  -3.7e-07  PROLAZ
+   --- mutanti ---
+bez_eps           7.5e-04  1.6e-03  1.9e-04     1.9e-04  +2.2e-05  +1.4e-06  PAD: sloj, kanal, logiti, logiti_dec, ppl
+bez_tezine        3.3e+02  2.7e+03  1.1e+00     1.1e+00  +5.3e+05  +4.7e+05  PAD: sloj, kanal, logiti, logiti_dec, ppl, ppl_dec
+eps_van_korena    6.0e-04  1.3e-03  1.5e-04     1.5e-04  +1.7e-05  -4.3e-06  PAD: sloj, kanal, logiti, logiti_dec, ppl
+oduzet_prosek     1.1e-01  5.0e-01  1.1e-01     1.1e-01  +6.0e-02  +4.7e-02  PAD: sloj, kanal, logiti, logiti_dec, ppl, ppl_dec
+
+fp16: tolerancija 3e-02, perplexity 5e-03
+                     sloj    kanal   logiti  logiti dec       ppl   ppl dec  ishod
+original          2.6e-03  8.1e-03  1.9e-03     1.8e-03  -7.4e-05  -8.5e-05  PROLAZ
+fused             3.8e-03  1.3e-02  1.7e-03     1.5e-03  -3.6e-05  -3.5e-04  PROLAZ
+   --- mutanti ---
+bez_eps           6.3e-03  2.2e-02  2.0e-03     2.0e-03  -6.0e-07  -5.4e-04  PROLAZ
+bez_tezine            inf      inf      nan         nan      +nan      +nan  PAD: sloj, kanal, logiti, logiti_dec, ppl, ppl_dec, konacno
+eps_van_korena    5.0e-03  1.7e-02  1.9e-03     1.9e-03  -5.7e-06  -6.4e-04  PROLAZ
+oduzet_prosek     1.1e-01  5.0e-01  1.1e-01     1.1e-01  +6.0e-02  +4.7e-02  PAD: sloj, kanal, logiti, logiti_dec, ppl, ppl_dec
+akum_fp16         9.6e-01  6.5e+00  1.0e+00     1.0e+00  +1.2e+03  +1.3e+03  PAD: sloj, kanal, logiti, logiti_dec, ppl, ppl_dec
+
+KVALITET: original i fused PROLAZE; brzina sme da se meri

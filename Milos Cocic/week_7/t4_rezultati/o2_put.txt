@@ -1,0 +1,22 @@
+# Colab Tesla T4, 20.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje i linije profilera.
+1) sama norma, N = 576   (tacnost: prema FP64)
+   slucaj                             original  fused  rel fused  kerneli fused
+   fp32 decode (1, 1, 576)                   6      1    4.3e-08  1x vectorized_layer_norm_kernel
+   fp32 prefill (4, 256, 576)                6      1    1.6e-07  1x vectorized_layer_norm_kernel
+   fp32 element 19 453                       6      1    7.4e-08  1x vectorized_layer_norm_kernel
+   fp32 adresa pomerena za 1 element         6      2    5.5e-08  1x RowwiseMomentsCUDAKernel + 1x LayerNormForwardCUDAKernel
+   fp32 nije contiguous (Pitanje 2)          6      2    9.9e-08  1x elementwise_kernel + 1x vectorized_layer_norm_kernel
+   fp16 decode (1, 1, 576)                   8      1    1.9e-04  1x vectorized_layer_norm_kernel
+   fp16 prefill (4, 256, 576)                8      1    2.3e-04  1x vectorized_layer_norm_kernel
+   fp16 element 19 453                       8      1    2.1e-04  1x vectorized_layer_norm_kernel
+   fp16 adresa pomerena za 1 element         8      2    2.1e-04  1x RowwiseMomentsCUDAKernel + 1x LayerNormForwardCUDAKernel
+   fp16 nije contiguous (Pitanje 2)          8      2    2.2e-04  1x elementwise_kernel + 1x vectorized_layer_norm_kernel
+   fp16 ulaz, fp32 tezina                    -      8             upozorenje: True
+
+2) ceo decode korak, batch 1, eager
+
+   fp32 original   1157 kernela, ocekivano 1157: DA
+   fp32 fused       852 kernela, ocekivano 852: DA
+   fp16 original   1281 kernela, ocekivano 1281: DA
+   fp16 fused       854 kernela, ocekivano 854: DA
+prekidac na kraju: original
