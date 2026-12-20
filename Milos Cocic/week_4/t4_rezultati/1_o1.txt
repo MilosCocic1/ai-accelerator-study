@@ -1,0 +1,16 @@
+# Colab, 17.12.2026 (o1_redukcija.py: CPU interpreter; o1_ptx.py: kompajliranje za sm_75)
+1) stablo na 8 brojeva: (np.float32(25.0), 3, 7)
+   N        koraka petlja/stablo   greška/(Σ|x|) u u_fp32: petlja | stablo  (median 50 nizova, uniform>0)
+      256      255 /  8                 2.77 | 0.48
+     4096     4095 / 12                 7.45 | 0.44
+    65536    65535 / 16                34.95 | 0.55
+2) Triton, BLOCK=1024 (interpreter)
+   N=       1 nivoi [1]  relativna greška 0.00 u
+   N=    1000 nivoi [1000, 1]  relativna greška 0.15 u
+   N=    1025 nivoi [1025, 2, 1]  relativna greška 0.62 u
+   N= 1000003 nivoi [1000003, 977, 1]  relativna greška 0.47 u
+BLOCK= 1024 warps=1: el/niti= 32 {'shfl': 5, 'add': 36, 'st_shared': 0, 'ld_shared': 0, 'bar': 0, 'shared_B': 0, 'regs': 40}
+BLOCK= 1024 warps=2: el/niti= 16 {'shfl': 6, 'add': 21, 'st_shared': 1, 'ld_shared': 1, 'bar': 1, 'shared_B': 8, 'regs': 23}
+BLOCK= 1024 warps=4: el/niti=  8 {'shfl': 7, 'add': 14, 'st_shared': 1, 'ld_shared': 1, 'bar': 1, 'shared_B': 16, 'regs': 16}
+BLOCK= 1024 warps=8: el/niti=  4 {'shfl': 8, 'add': 11, 'st_shared': 1, 'ld_shared': 1, 'bar': 1, 'shared_B': 32, 'regs': 14}
+BLOCK= 4096 warps=4: el/niti= 32 {'shfl': 7, 'add': 38, 'st_shared': 1, 'ld_shared': 1, 'bar': 1, 'shared_B': 16, 'regs': 42}

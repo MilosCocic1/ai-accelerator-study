@@ -1,0 +1,21 @@
+# Colab T4, 18.12.2026, o6_l2.py (396 passed in 6.65s u istoj sesiji)
+N = 1024, red 4 KiB  [(16384, 1024), 64 MiB]
+   online               0.5688 ms | ekv. prolaza  2.02 (ocekivano ?) | 1298 MHz, 66 W
+   fused                0.5752 ms | ekv. prolaza  2.04 (ocekivano 2) | 1245 MHz, 65 W
+   online / fused = 0.99x  (po rundama 0.98-0.99)
+N = 2048, red 8 KiB  [(8192, 2048), 64 MiB]
+   online               0.5989 ms | ekv. prolaza  2.12 (ocekivano ?) | 1282 MHz, 72 W
+   fused                0.5853 ms | ekv. prolaza  2.08 (ocekivano 2) | 1350 MHz, 68 W
+   online / fused = 1.02x  (po rundama 1.02-1.02)
+N = 4096, red 16 KiB  [(4096, 4096), 64 MiB]
+   online               0.7394 ms | ekv. prolaza  2.62 (ocekivano ?) | 1320 MHz, 69 W
+   fused                0.5867 ms | ekv. prolaza  2.08 (ocekivano 2) | 1402 MHz, 68 W
+   online / fused = 1.26x  (po rundama 1.26-1.26)
+N = 8192, red 32 KiB  [(2048, 8192), 64 MiB]
+   online               0.8116 ms | ekv. prolaza  2.88 (ocekivano ?) | 1335 MHz, 69 W
+   fused                0.5837 ms | ekv. prolaza  2.07 (ocekivano 2) | 1372 MHz, 67 W
+   online / fused = 1.39x  (po rundama 1.39-1.39)
+N = 16384, red 64 KiB  [(1024, 16384), 64 MiB]
+   online               0.8231 ms | ekv. prolaza  2.92 (ocekivano ?) | 1320 MHz, 69 W
+   fused                0.5835 ms | ekv. prolaza  2.07 (ocekivano 2) | 1388 MHz, 68 W
+   online / fused = 1.41x  (po rundama 1.41-1.41)

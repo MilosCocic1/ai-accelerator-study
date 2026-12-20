@@ -1,0 +1,19 @@
+# Colab T4, 18.12.2026 (USDT linije profilera izostavljene)
+81 passed in 4.09s
+torch 2.14.1+cu130 triton 3.8.0 Tesla T4
+naivna, eager: max greška/granica 0.008, median 1.20 u, kernela po pozivu 5
+   2x reduce_kernel | 2x elementwise_kernel | 1x exp_kernel_cuda          (imena skraćena)
+naivna, torch.compile: max greška/granica 0.010, median 1.24 u, kernela po pozivu 1
+   1x triton_per_fused_div_exp_prepare_softmax_online_sub_0
+torch.softmax: max greška/granica 0.008, median 1.20 u, kernela po pozivu 1
+   1x softmax_warp_forward
+Triton fused: max greška/granica 0.012, median 1.52 u, kernela po pozivu 1
+   1x softmax_kernel
+4096×4096 FP32, matrica 64.0 MiB
+   naivna  median 2.2216 ms (p10 2.2205 / p90 2.2225) | ideal 2.2558 ms | 242 GB/s = 102% izmerenog DRAM-a | takt 1410 MHz, 70 W
+   fused   median 0.5864 ms (p10 0.5858 / p90 0.5872) | ideal 0.5639 ms | 229 GB/s = 96% izmerenog DRAM-a | takt 1425 MHz, 69 W
+   naivna/fused = 3.79x (opseg po rundama 3.78-3.79)
+512×256 FP32, matrica 0.5 MiB
+   naivna  median 0.0198 ms (p10 0.0196 / p90 0.0198) | ideal 0.0176 ms | 212 GB/s = 89% izmerenog DRAM-a | takt 1575 MHz, 58 W
+   fused   median 0.0052 ms (p10 0.0050 / p90 0.0054) | ideal 0.0044 ms | 202 GB/s = 85% izmerenog DRAM-a | takt 1590 MHz, 58 W
+   naivna/fused = 3.80x (opseg po rundama 3.80-3.81)

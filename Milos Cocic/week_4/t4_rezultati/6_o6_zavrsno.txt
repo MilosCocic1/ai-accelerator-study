@@ -1,0 +1,26 @@
+# Colab T4, 18.12.2026, o6_mere.py (325 passed in 15.87s u istoj sesiji)
+Tesla T4 torch 2.14.1+cu130
+1) softmax: online naspram fused  [(4096, 4096), 64 MiB]
+   online               0.7392 ms | ekv. prolaza  2.62 (ocekivano 3) | 1320 MHz, 69 W
+   fused                0.5872 ms | ekv. prolaza  2.08 (ocekivano 2) | 1312 MHz, 69 W
+   online / fused = 1.26x  (po rundama 1.26-1.26)
+2) softmax: torch naspram fused  [(4096, 4096), 64 MiB]
+   torch.softmax        0.5504 ms | ekv. prolaza  1.95 (ocekivano ?) | 1132 MHz, 70 W
+   fused                0.5846 ms | ekv. prolaza  2.07 (ocekivano 2) | 1155 MHz, 67 W
+   torch.softmax / fused = 0.96x  (po rundama 0.94-0.97)
+3) sirok red: torch naspram online  [(64, 262144), 64 MiB]
+   torch.softmax        1.0690 ms | ekv. prolaza  3.79 (ocekivano ?) | 1320 MHz, 70 W
+   online               0.8367 ms | ekv. prolaza  2.97 (ocekivano 3) | 1350 MHz, 69 W
+   torch.softmax / online = 1.28x  (po rundama 1.28-1.28)
+4) LayerNorm: naivno naspram fused  [(4096, 4096), 64 MiB]
+   LN naivno (7 kernela) 2.2161 ms | ekv. prolaza  7.86 (ocekivano ?) | 1320 MHz, 69 W
+   LN Triton            0.5812 ms | ekv. prolaza  2.06 (ocekivano 2) | 1350 MHz, 68 W
+   LN naivno (7 kernela) / LN Triton = 3.81x  (po rundama 3.81-3.81)
+5) LayerNorm: torch naspram Triton  [(4096, 4096), 64 MiB]
+   F.layer_norm         0.8150 ms | ekv. prolaza  2.89 (ocekivano ?) | 1305 MHz, 69 W
+   LN Triton            0.5841 ms | ekv. prolaza  2.07 (ocekivano 2) | 1335 MHz, 68 W
+   F.layer_norm / LN Triton = 1.40x  (po rundama 1.39-1.40)
+6) LN naspram RMS  [(4096, 4096), 64 MiB]
+   LN Triton            0.5840 ms | ekv. prolaza  2.07 (ocekivano 2) | 1395 MHz, 70 W
+   RMS Triton           0.5819 ms | ekv. prolaza  2.06 (ocekivano 2) | 1395 MHz, 69 W
+   LN Triton / RMS Triton = 1.00x  (po rundama 1.00-1.01)

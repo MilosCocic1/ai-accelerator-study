@@ -1,0 +1,11 @@
+# Colab T4, 18.12.2026, o5_t4.py (USDT linije izostavljene, imena kernela skraćena); test_norm.py: 104 passed in 11.97s
+LN naivno, eager: max greška/granica 0.002, median 1.05 u, kernela po pozivu 7
+   2x reduce_kernel | 2x elementwise_kernel | 1x BinaryFunctor<float> | 1x CUDAFunctorOnSelf_ | 1x sqrt_kernel_cuda
+LN naivno, compile: max greška/granica 0.002, median 1.07 u, kernela po pozivu 1
+   1x triton_per_fused_add_div_mean_mul_sqrt_sub_0
+F.layer_norm: max greška/granica 0.002, median 1.03 u, kernela po pozivu 1
+   1x vectorized_layer_norm_kernel
+LN Triton: max greška/granica 0.002, median 1.05 u, kernela po pozivu 1
+F.rms_norm: max greška/granica 0.005, median 0.54 u, kernela po pozivu 1
+   1x vectorized_layer_norm_kernel
+RMS Triton: max greška/granica 0.006, median 0.63 u, kernela po pozivu 1
