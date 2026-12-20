@@ -1,0 +1,50 @@
+# Colab Tesla T4, 18-19.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje, USDT linije profilera i upozorenja.
+.
+NaN u tokenu 20; tokeni sa NaN na izlazu: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+..
+19 passed in 22.38s
+.
+NaN u tokenu 20; tokeni sa NaN na izlazu: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+..
+19 passed in 21.85s
+faza import: 4.3 s
+faza učitavanje fp32: 2.9 s, prebacivanje na uređaj 0.3 s
+faza učitavanje fp16: 0.3 s, prebacivanje na uređaj 0.1 s
+prvi poziv fp32 eager    batch 1:      253.2 ms | logiti prema golden-u 1.2e-06
+prvi poziv fp16 eager    batch 1:      101.1 ms | logiti prema golden-u 1.9e-03
+prvi poziv fp32 compile  batch 1:    24499.3 ms | logiti prema golden-u 1.4e-06
+W1219 09:43:20.747000 6444 torch/_inductor/utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+prvi poziv fp16 compile  batch 1:    36754.3 ms | logiti prema golden-u 1.2e-03
+
+steady state, batch 1, S 256 (zid sa sync-om)
+  fp32 eager       35.31 ms (p10 33.29, p90 53.19, n=50)      7.3 tok/ms | 1305 MHz, 67 W
+  fp16 eager       36.66 ms (p10 33.13, p90 61.62, n=50)      7.0 tok/ms | 1575 MHz, 51 W
+  fp32 compile     28.44 ms (p10 27.26, p90 30.04, n=50)      9.0 tok/ms | 1035 MHz, 67 W
+  fp16 compile     12.50 ms (p10 10.29, p90 18.14, n=50)     20.5 tok/ms | 1448 MHz, 61 W
+
+prvi poziv fp32 eager    batch 4:       92.1 ms | logiti prema golden-u 1.3e-06
+prvi poziv fp16 eager    batch 4:       35.2 ms | logiti prema golden-u 2.2e-03
+prvi poziv fp32 compile  batch 4:    62093.9 ms | logiti prema golden-u 1.7e-06
+prvi poziv fp16 compile  batch 4:    63397.1 ms | logiti prema golden-u 1.4e-03
+
+steady state, batch 4, S 256 (zid sa sync-om)
+  fp32 eager      106.13 ms (p10 101.25, p90 112.35, n=50)      9.6 tok/ms | 795 MHz, 66 W
+  fp16 eager       36.28 ms (p10 33.75, p90 48.02, n=50)     28.2 tok/ms | 1200 MHz, 65 W
+  fp32 compile    103.04 ms (p10 100.30, p90 108.00, n=50)      9.9 tok/ms | 780 MHz, 66 W
+  fp16 compile     23.03 ms (p10 22.40, p90 24.20, n=50)     44.5 tok/ms | 952 MHz, 65 W
+
+decode fp32 eager: 38.23 ms po tokenu (p10 29.48, p90 42.91) = 26.2 tok/s
+decode fp16 eager: 33.98 ms po tokenu (p10 32.32, p90 52.65) = 29.4 tok/s
+najveća zauzeta memorija (oba modela zajedno): 1268 MiB
+
+0 * NaN = nan | 0 * 1e30 = 0.0
+
+konacna, ali ogromna vrednost 1e30 u v[2]: tezine tokena 0 = [1.0, 0.0, 0.0, 0.0]
+  tokeni sa promenjenim izlazom: [2, 3]
+
+NaN u v[2]: tezine tokena 0 = [1.0, 0.0, 0.0, 0.0]
+  tokeni sa promenjenim izlazom: [0, 1, 2, 3]
+
+PyTorch SDPA, cpu, NaN samo u v tokena 20 -> NaN na izlazu: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+PyTorch SDPA, cuda, NaN samo u v tokena 20 -> NaN na izlazu: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]

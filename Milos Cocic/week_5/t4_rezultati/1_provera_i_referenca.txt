@@ -1,0 +1,57 @@
+# Colab Tesla T4, 18-19.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje, USDT linije profilera i upozorenja.
+{"python": "3.13.18", "torch": "2.14.1+cu130", "transformers": "5.27.1", "triton": "3.8.0", "datasets": "5.2.0", "tokenizers": "0.23.3", "numpy": "2.4.6"}
+[OK ] okruženje (0.0 s)
+{"ime": "Tesla T4", "cuda": "13.0", "cc": "7.5"}
+[OK ] GPU (4.4 s)
+
+[OK ] preuzimanje (4.0 s)
+{"dtype_na_disku": {"torch.bfloat16": 134515008}, "max_abs": 9.3125, "parametara": 134515008, "rope": {"rope_theta": 100000, "rope_type": "default"}, "attn": "sdpa"}
+[OK ] učitavanje (10.1 s)
+{"uredjaj": "cuda", "ulaz": [[504, 3575, 282, 4649, 314]], "oblik": [1, 5, 49152], "top5": [260, 7042, 3807, 1217, 253], "top5_tekst": [" the", " Paris", " located", " called", " a"], "max_mem_MiB": 532}
+[OK ] FP32 forward (1.1 s)
+
+{"repo": "Salesforce/wikitext", "config": "wikitext-2-raw-v1", "split": "test", "datasets": "5.2.0", "revision": "b08601e04326c79dfdd32d625aee71d232d685c3", "redova": 4358, "sha256_teksta": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"}
+[OK ] podaci (WikiText-2) (4.4 s)
+
+SVE PROŠLO | zapisano u provera_0.json
+
+{"python": "3.13.18", "torch": "2.14.1+cu130", "transformers": "5.27.1", "triton": "3.8.0", "datasets": "5.2.0", "tokenizers": "0.23.3", "numpy": "2.4.6"}
+[OK ] okruženje (0.0 s)
+{"ime": "Tesla T4", "cuda": "13.0", "cc": "7.5"}
+[OK ] GPU (1.9 s)
+{"model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"}
+[OK ] preuzimanje (0.9 s)
+{"dtype_na_disku": {"torch.bfloat16": 134515008}, "max_abs": 9.3125, "parametara": 134515008, "rope": {"rope_theta": 100000, "rope_type": "default"}, "attn": "sdpa"}
+[OK ] učitavanje (4.0 s)
+{"uredjaj": "cuda", "ulaz": [[504, 3575, 282, 4649, 314]], "oblik": [1, 5, 49152], "top5": [260, 7042, 3807, 1217, 253], "top5_tekst": [" the", " Paris", " located", " called", " a"], "max_mem_MiB": 532}
+[OK ] FP32 forward (0.7 s)
+{"repo": "Salesforce/wikitext", "config": "wikitext-2-raw-v1", "split": "test", "datasets": "5.2.0", "revision": "b08601e04326c79dfdd32d625aee71d232d685c3", "redova": 4358, "sha256_teksta": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"}
+[OK ] podaci (WikiText-2) (1.9 s)
+
+SVE PROŠLO | zapisano u provera_0.json
+..........                                                               [100%]
+10 passed in 1.71s
+tokena u tekstu 304986, prozora 40 x 512, CPU niti 1
+slojeva uhvaceno 31 (embedding + 30), konacno True, drugi prolaz bit-identican True
+perplexity 21.156044 na 20440 predvidjanja (81 s); po prozoru: min 9.86, max 37.44
+FP32 naspram FP64, ||razlika||/||FP64||: posle sloja 1 4.3e-07, posle poslednjeg 8.2e-07; max |razlika NLL| 2.3e-05
+zapisano u referenca/: {'golden.pt': '24.6 MB', 'meta.json': '0.0 MB', 'nll.pt': '0.2 MB', 'ulazi.pt': '2.6 MB'}
+
+[OK ] oblici ulaza
+[OK ] oblik i dtype NLL-a
+[OK ] konacno; slojeva 31
+[OK ] nll.pt daje perplexity iz meta.json (21.156044)
+      golden ulaz: 256 tokena, a storage na disku drzi 304986
+otisci zapisani u otisci.json
+{
+ "ulazi.pt": "a4635d027db201ffb64d494b1a519b67bc60d1fae67bc66b6395875d1c54553d",
+ "golden.pt": "1bdfe3ee99cda451be5929420ab3014f48f42989474f3dcc21bc832e5ae8f8dd",
+ "nll.pt": "8f9ca661eac3bc888bffa6d8fb1e15b8c4d99b214ac0a13468ae36b87e305335",
+ "meta.json": "bac79a63d93c4315925924b41ea32c9edac8b7eb70a0f2456098683430438188"
+}
+
+REFERENCA U REDU
+
+rope_theta   100000 (iz inv_freq: 100000) | referenca ↔ impl: max rel. razlika po sloju 1.6e-06 | perplexity 18.7598 ↔ 18.7598 (isti prozori), svi prozori 21.1560
+rope_theta    10000 (iz inv_freq: 10000) | referenca ↔ impl: max rel. razlika po sloju 1.6e-06 | perplexity 20.1543 ↔ 20.1543 (isti prozori), svi prozori 22.5146
+100 000 ↔ 10 000, obe na CPU-u: rel. razlika posle poslednjeg sloja 0.12

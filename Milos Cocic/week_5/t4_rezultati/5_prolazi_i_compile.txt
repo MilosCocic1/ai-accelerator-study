@@ -1,0 +1,73 @@
+# Colab Tesla T4, 18-19.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje, USDT linije profilera i upozorenja.
+red (N)   KiB po redu   F.layer_norm ms  prolaza   F.rms_norm ms  prolaza   x*2 ms  prolaza
+    256           1.0            3.851     3.41           2.537     2.25    2.314     2.05
+          stanje tokom merenja (n=6): takt 765/795/1170 MHz (min/med/max), snaga 30.8/56.2/75.5 W, throttle {'0x0': 4, '0x4': 2}
+    576           2.2            2.296     2.04           2.249     1.99    2.324     2.06
+          stanje tokom merenja (n=4): takt 1125/1222/1320 MHz (min/med/max), snaga 51.8/58.7/82.0 W, throttle {'0x4': 4}
+   1024           4.0            2.437     2.16           2.376     2.11    2.349     2.08
+          stanje tokom merenja (n=5): takt 1200/1350/1440 MHz (min/med/max), snaga 57.2/70.3/82.0 W, throttle {'0x4': 5}
+   4096          16.0            3.332     2.95           3.358     2.98    2.361     2.09
+          stanje tokom merenja (n=6): takt 1365/1440/1485 MHz (min/med/max), snaga 66.4/68.5/72.7 W, throttle {'0x4': 6}
+  16384          64.0            3.391     3.01           3.443     3.05    2.364     2.10
+          stanje tokom merenja (n=6): takt 1425/1448/1485 MHz (min/med/max), snaga 60.7/67.6/70.1 W, throttle {'0x4': 6}
+  65536         256.0            3.432     3.04           3.457     3.07    2.359     2.09
+          stanje tokom merenja (n=6): takt 1380/1432/1500 MHz (min/med/max), snaga 60.7/68.7/71.6 W, throttle {'0x4': 6}
+
+1) explain: grafova 1, graph break-ova 0, operatora u grafu 1116
+
+2) podrazumevano: oblik ulaza -> vreme poziva, novi grafovi
+W1219 09:25:13.989000 1697 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+   batch 1 S 256:   47369.8 ms  novih grafova 1  razlika prema eager 9.6e-07
+   batch 1 S 256:      43.9 ms  novih grafova 0  razlika prema eager 9.6e-07
+   batch 1 S 128:   64708.5 ms  novih grafova 1  razlika prema eager 8.8e-07
+   batch 1 S  64:      20.0 ms  novih grafova 0  razlika prema eager 1.1e-06
+   batch 1 S 512:      85.1 ms  novih grafova 0  razlika prema eager 1.5e-06
+   batch 2 S 256:   76084.3 ms  novih grafova 1  razlika prema eager 1.4e-06
+   batch 4 S 256:     131.0 ms  novih grafova 0  razlika prema eager 1.3e-06
+   batch 1 S 256:      46.9 ms  novih grafova 0  razlika prema eager 9.6e-07
+   golden ulaz (batch 1 S 256): novih grafova 0
+   logiti prema golden-u: 1.4e-06; ukupno grafova 3; break-ovi nema
+
+2) dynamic=True: oblik ulaza -> vreme poziva, novi grafovi
+   batch 1 S 256:  110263.3 ms  novih grafova 1  razlika prema eager 9.6e-07
+   batch 1 S 256:      37.7 ms  novih grafova 0  razlika prema eager 9.6e-07
+   batch 1 S 128:      27.5 ms  novih grafova 0  razlika prema eager 8.8e-07
+   batch 1 S  64:      20.3 ms  novih grafova 0  razlika prema eager 1.1e-06
+   batch 1 S 512:      85.7 ms  novih grafova 0  razlika prema eager 1.5e-06
+   batch 2 S 256:  127993.8 ms  novih grafova 1  razlika prema eager 1.4e-06
+   batch 4 S 256:     135.6 ms  novih grafova 0  razlika prema eager 1.3e-06
+   batch 1 S 256:      47.8 ms  novih grafova 0  razlika prema eager 9.6e-07
+   golden ulaz (batch 1 S 256): novih grafova 0
+   logiti prema golden-u: 1.4e-06; ukupno grafova 2; break-ovi nema
+
+3) fullgraph=True: prolazi, ceo model je jedan graf
+
+4) eager: kernela 1225, sync {'cudaStreamSynchronize': 1, 'cudaDeviceSynchronize': 2}, zbir kernela 21.17 ms
+     370  at::native::vectorized_elementwise_kernel
+     363  at::native::elementwise_kernel
+     211  volta_sgemm_128x64_tn
+     120  cublasLt::splitKreduce_kernel
+      62  at::native::
+      61  at::native::reduce_kernel
+      30  fmha_cutlassF_f32_aligned_64x64_rf_sm75
+       4  at::native::unrolled_elementwise_kernel
+       1  at::native::vectorized_gather_kernel
+       1
+       1  at_cuda_detail::cub::detail::scan::DeviceScanInitKernel
+       1  at_cuda_detail::cub::detail::scan::DeviceScanKernel
+
+4) compile: kernela 613, sync {'cudaDeviceSynchronize': 2}, zbir kernela 29.63 ms
+     211  volta_sgemm_128x64_tn
+     120  cublasLt::splitKreduce_kernel
+      98  triton/triton_poi_fused__scaled_dot_product_efficient_attention__to_copy__uns
+      60  at::native::vectorized_elementwise_kernel
+      30  fmha_cutlassF_f32_aligned_64x64_rf_sm75
+      30  triton/triton_poi_fused__unsafe_view_mul_silu_9
+      14  triton/triton_per_fused__unsafe_view_add_mean_mul_pow_rsqrt_12
+      14  triton/triton_per_fused__unsafe_view_add_mean_mul_pow_rsqrt_13
+      14  triton/triton_per_fused__unsafe_view_add_mean_mul_pow_rsqrt_14
+      14  triton/triton_per_fused__unsafe_view_add_mean_mul_pow_rsqrt_15
+       1  triton/triton_per_fused_add_embedding_mean_mul_pow_rsqrt_0
+       1  triton/triton_poi_fused_add_slice_sub_unsqueeze_1
+       1  triton/triton_poi_fused_add_cat_slice_sub_unsqueeze_2
+       1  triton/triton_per_fused_cumsum_ne_slice_sub_3

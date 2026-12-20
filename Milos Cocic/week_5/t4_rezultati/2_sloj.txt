@@ -1,0 +1,31 @@
+# Colab Tesla T4, 18-19.12.2026. Izlaz iz mog notebook-a; izostavljeni samo preuzimanje, USDT linije profilera i upozorenja.
+bez rotacije        1.0
+pozicije q=  5 k=  3  razlika 2  skor -5.3500
+pozicije q=105 k=103  razlika 2  skor -5.3500
+pozicije q=  5 k=  4  razlika 1  skor -2.4784
+pozicije q=  5 k=  5  razlika 0  skor 1.0000
+rope_theta 100000 | rucno (FP64) ↔ golden (FP32), relativna razlika:
+  embedding 0.0e+00 | sloj 1 4.3e-07 | najveca 1.8e-06 (posle sloja 3) | poslednji 8.2e-07 | logiti 1.1e-06
+SLAZE SE
+rope_theta 10000 | rucno (FP64) ↔ golden (FP32), relativna razlika:
+  embedding 0.0e+00 | sloj 1 2.2e-02 | najveca 1.2e-01 (posle sloja 7) | poslednji 1.2e-01 | logiti 1.3e-01
+NE SLAZE SE: prvi sloj preko praga 1e-05 je 1
+
+ispravnost: sloj 5, ulaz iz golden-a, razlika prema golden izlazu 1.6e-07
+operatora koji racunaju: 34 {'pow': 2, 'mean': 2, 'add': 6, 'rsqrt': 2, 'mul': 9, 'mm': 7, 'neg': 2, 'cat': 2, '_scaled_dot_product_efficient_attention': 1, 'silu': 1}
+prvi poziv (sa proverom izlaza): 207.1 ms
+sloj     median 1.021 ms (p10 0.974, p90 1.427, n=60) | predvidjeno 0.75 ms | 1.92 TFLOP/s
+         stanje tokom merenja (n=215): takt 1095/1425/1590 MHz (min/med/max), snaga 48.6/68.1/77.6 W, throttle {'0x4': 202, '0x0': 13}
+matmuli  median 0.655 ms (p10 0.641, p90 0.664, n=60) | predvidjeno 0.55 ms | 3.00 TFLOP/s
+         stanje tokom merenja (n=124): takt 1050/1125/1575 MHz (min/med/max), snaga 64.7/68.6/101.2 W, throttle {'0x4': 124}
+razlika sloj - matmuli: 366 us | matmuli/sloj 0.64
+host: slanje jednog sloja 1.228 ms
+
+batch 1: cisto GPU vreme  sloj 0.748 ms (p10 0.737, p90 0.769) | matmuli 0.643 ms | ostatak 105 us
+         obicno: slanje (host) 0.976 ms, do kraja GPU-a 0.992 ms po sloju
+         sloj: stanje tokom merenja (n=77): takt 1080/1215/1245 MHz (min/med/max), snaga 58.5/68.9/72.3 W, throttle {'0x4': 77}
+         matmuli: stanje tokom merenja (n=61): takt 1110/1125/1215 MHz (min/med/max), snaga 66.8/69.8/73.8 W, throttle {'0x4': 61}
+batch 4: cisto GPU vreme  sloj 2.455 ms (p10 2.425, p90 2.484) | matmuli 2.088 ms | ostatak 367 us
+         obicno: slanje (host) 1.213 ms, do kraja GPU-a 2.510 ms po sloju
+         sloj: stanje tokom merenja (n=236): takt 945/1020/1065 MHz (min/med/max), snaga 65.7/68.4/72.1 W, throttle {'0x4': 236}
+         matmuli: stanje tokom merenja (n=199): takt 930/975/1065 MHz (min/med/max), snaga 66.7/68.7/72.2 W, throttle {'0x4': 199}
