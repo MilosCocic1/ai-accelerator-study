@@ -1,0 +1,7 @@
+# Colab runtime vec ima torch 2.14.1+cu130; ostalo se instalira ovim fajlom
+transformers==5.27.1
+triton==3.8.0
+datasets==5.2.0
+tokenizers==0.23.3
+pytest
+nvidia-ml-py

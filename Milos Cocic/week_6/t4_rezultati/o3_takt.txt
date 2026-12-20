@@ -1,0 +1,19 @@
+# Colab Tesla T4, 19.12.2026, o3_takt.py
+# PAZNJA: u roofline delu takt 585 MHz je pogresno izmeren; "compute plafon" i "% plafona" za prva 4 reda ne vaze. Ispravno: o3_roofline.txt (izostavljeno samo preuzimanje i linije profilera)
+nvidia-smi -lgc: prihvaceno, trazeno 600 MHz, izmereno 600.0
+takt menjam preko: lgc
+
+                                  takt MHz (median po nivou)                      ms po koraku  osetljivost
+bazdarenje matmul 4096                 600 / 750 / 825 / 810         46.3 / 37.1 / 33.2 / 33.4        -1.03
+bazdarenje sabiranje                  600 / 750 / 900 / 1050         3.26 / 3.26 / 3.27 / 3.29         0.01
+prefill fp32 B4                       600 / 750 / 900 / 1050          117 / 95.9 / 81.4 / 74.7        -0.81
+prefill fp16 B8                       600 / 750 / 900 / 1050           64.8 / 56 / 49.9 / 45.4        -0.63
+decode fp32 B1                        600 / 750 / 900 / 1050         12.1 / 10.7 / 9.58 / 8.65        -0.60
+
+roofline po obliku, prefill FP32 B4, takt ~585 MHz (priblizno, uzorkovan tokom celog profilisanja; bez brojaca)
+           M x K x N  poziva       us  TFLOP/s  FLOP/B  compute plafon  % plafona  udeo matmul-a
+   1024 x 576 x 1536     300    439.3     4.13     149            3.00       138%            47%
+   1024 x 1536 x 576     150    465.3     3.89     149            3.00       130%            25%
+    1024 x 576 x 576     300    168.4     4.04     112            3.00       135%            18%
+    1024 x 576 x 192     300     81.8     2.77      63            3.00        92%             9%
+     4 x 576 x 49152       5    791.0     0.29       2            0.47        61%             1%

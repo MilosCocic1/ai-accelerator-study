@@ -1,0 +1,26 @@
+# Colab Tesla T4, 19.12.2026, o1_cilj.py (izostavljeno samo preuzimanje i linije profilera)
+kvalitet fp32: poslednji logit prema golden-u 4.2e-07 | perplexity kroz decode 19.67765, referenca 19.67766, razlika -3.4e-07
+kvalitet fp16: poslednji logit prema golden-u 3.3e-04 | perplexity kroz decode 19.67599, referenca 19.67766, razlika -8.5e-05
+prvi zahtev fp32 B1: TTFT 63.7 ms, E2E 1574.1 ms (ne ulazi u rezultat)
+prvi zahtev fp16 B1: TTFT 40.0 ms, E2E 1206.9 ms (ne ulazi u rezultat)
+prvi zahtev fp32 B4: TTFT 131.4 ms, E2E 1237.7 ms (ne ulazi u rezultat)
+prvi zahtev fp16 B4: TTFT 43.8 ms, E2E 1258.3 ms (ne ulazi u rezultat)
+prvi zahtev fp32 B8: TTFT 181.6 ms, E2E 1318.7 ms (ne ulazi u rezultat)
+prvi zahtev fp16 B8: TTFT 64.8 ms, E2E 1651.5 ms (ne ulazi u rezultat)
+
+Tesla T4, eager, ulaz 256 tokena, izlaz 32, zahteva po varijanti 30; p50 / p90
+                    TTFT ms            ITL ms              E2E ms  decode tok/s  izlaz tok/s   takt prefill / decode
+fp32 B1         43.1 / 63.1       36.6 / 52.4     1196.6 / 1811.7          24.7         24.6   712 MHz 31 W (n=12) / 720 MHz 32 W (n=234)
+fp16 B1         42.8 / 53.8       39.1 / 51.7     1290.3 / 1555.0          23.7         23.6   840 MHz 34 W (n=11) / 720 MHz 31 W (n=252)
+fp32 B4       103.9 / 125.6       38.0 / 53.1     1324.3 / 1595.5          97.2         92.7   615 MHz 32 W (n=17) / 1005 MHz 36 W (n=251)
+fp16 B4         51.9 / 67.5       41.0 / 56.7     1334.0 / 1674.9          90.4         89.8   1162 MHz 38 W (n=10) / 915 MHz 32 W (n=261)
+fp32 B8       188.5 / 209.4       37.8 / 53.5     1374.9 / 1700.1         194.0        174.6   720 MHz 46 W (n=35) / 1545 MHz 48 W (n=263)
+fp16 B8         56.8 / 71.2       39.5 / 55.9     1314.0 / 1610.0         186.2        184.0   1200 MHz 36 W (n=14) / 1065 MHz 34 W (n=269)
+
+kontrole:
+  fp32 B1: tokenizacija 1.31 ms | ITL uz merenje takta 38.11, bez njega 34.86 ms | prvih 8 razmaka 36.00, poslednjih 8 36.87 ms
+  fp16 B1: tokenizacija 1.29 ms | ITL uz merenje takta 40.09, bez njega 37.24 ms | prvih 8 razmaka 39.13, poslednjih 8 39.24 ms
+  fp32 B4: tokenizacija 3.29 ms | ITL uz merenje takta 38.89, bez njega 36.61 ms | prvih 8 razmaka 38.78, poslednjih 8 37.77 ms
+  fp16 B4: tokenizacija 3.52 ms | ITL uz merenje takta 41.38, bez njega 39.72 ms | prvih 8 razmaka 40.37, poslednjih 8 41.48 ms
+  fp32 B8: tokenizacija 6.26 ms | ITL uz merenje takta 38.52, bez njega 36.43 ms | prvih 8 razmaka 38.56, poslednjih 8 37.84 ms
+  fp16 B8: tokenizacija 6.31 ms | ITL uz merenje takta 40.85, bez njega 38.25 ms | prvih 8 razmaka 39.77, poslednjih 8 39.94 ms

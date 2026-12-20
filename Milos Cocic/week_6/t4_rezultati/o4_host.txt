@@ -1,0 +1,61 @@
+# Colab Tesla T4, 19.12.2026, o4_host.py
+# PAZNJA: "uzorkovanje steka" pogresno pripisuje vreme operatora * sledecoj funkciji; "kod biblioteke" je donja granica (izostavljeno samo preuzimanje i linije profilera)
+=== decode fp32, batch 1, eager ===
+             operatora + pogleda    host p50 / p90 ms  trajanje p50 ms
+ceo               1097      1086        27.19 / 34.75            27.56
+bez norme          731      1086        20.27 / 26.16            20.62
+operatori         1097      1086        25.34 / 33.65            25.79
+H3: bez RMSNorm-a host je kraci za 6.93 ms = 25% (po rundama p10 22%, p90 28%); operatora je manje 33% -> POTVRDJENA (>= 15%)
+    po uklonjenom operatoru 18.9 us, prosek celog modela 24.8 us
+kod biblioteke (ceo - operatori): 1.86 ms = 7%
+uzorkovanje steka (4557 uzoraka): deo modela
+    33%  attention (q, k, v, o, SDPA)
+    19%  RMSNorm
+    15%  RoPE
+    14%  MLP
+    13%  ostalo (omotaci modela i slojeva)
+     6%  KV kes
+     0%  maska
+linija koda na vrhu steka (ukljucuje C++ operaciju koju je pozvala)
+    23%  modules/linear.py : Linear.forward
+    16%  llama/modeling_llama.py : LlamaRMSNorm.forward
+    15%  llama/modeling_llama.py : rotate_half
+    10%  integrations/sdpa_attention.py : sdpa_attention_forward
+     7%  modules/module.py : Module._call_impl
+     7%  modules/module.py : Module.__getattr__
+     4%  llama/modeling_llama.py : LlamaAttention.forward
+     4%  modules/module.py : Module._wrapped_call_impl
+goli PyTorch pozivi, host us po pozivu:
+     2.9  transpose (pogled, bez kernela)
+    12.7  x * x
+    16.6  isto preko torch.ops (kao 'operatori')
+    10.3  x.pow(2)
+    10.6  x.mean(-1, keepdim)
+     8.1  torch.rsqrt(x)
+    13.7  torch.mm 1 x 576 x 576
+
+=== decode fp16, batch 1, eager ===
+             operatora + pogleda    host p50 / p90 ms  trajanje p50 ms
+ceo               1221      1086        29.96 / 39.38            30.20
+bez norme          733      1086        20.70 / 29.48            20.93
+operatori         1221      1086        28.81 / 43.16            29.13
+H3: bez RMSNorm-a host je kraci za 9.27 ms = 31% (po rundama p10 28%, p90 33%); operatora je manje 40% -> POTVRDJENA (>= 15%)
+    po uklonjenom operatoru 19.0 us, prosek celog modela 24.5 us
+kod biblioteke (ceo - operatori): 1.16 ms = 4%
+uzorkovanje steka (5315 uzoraka): deo modela
+    28%  attention (q, k, v, o, SDPA)
+    23%  RMSNorm
+    15%  RoPE
+    15%  MLP
+    13%  ostalo (omotaci modela i slojeva)
+     6%  KV kes
+     0%  maska
+linija koda na vrhu steka (ukljucuje C++ operaciju koju je pozvala)
+    23%  modules/linear.py : Linear.forward
+    20%  llama/modeling_llama.py : LlamaRMSNorm.forward
+    13%  llama/modeling_llama.py : rotate_half
+     8%  modules/module.py : Module._call_impl
+     8%  integrations/sdpa_attention.py : sdpa_attention_forward
+     6%  modules/module.py : Module.__getattr__
+     4%  modules/module.py : Module._wrapped_call_impl
+     3%  llama/modeling_llama.py : LlamaAttention.forward

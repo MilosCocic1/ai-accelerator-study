@@ -1,0 +1,39 @@
+# Colab Tesla T4, 19.12.2026, o5_compile.py (izostavljeno samo preuzimanje i linije profilera)
+A) H4: prefill FP32 B1, S = 256; compile prema eager 9.6e-07
+      takt    rezim  kernela  zbir ms  matmul  ostalo   zbir po pokretanju      takt bez profilera
+  slobodan    eager     1225    19.51   14.83    4.68   19.38 / 19.65           1440 MHz 68 W
+  slobodan  compile      613    20.80   17.12    3.67   21.43 / 20.16           1080 MHz 67 W
+       900    eager     1225    30.91   23.48    7.43   30.91 / 30.90           900 MHz 52 W
+       900  compile      613    28.18   23.35    4.83   28.17 / 28.18           900 MHz 61 W
+
+odnos compile / eager:
+  slobodan: ukupno 1.066, matmul 1.154, ostalo 0.785
+       900: ukupno 0.912, matmul 0.994, ostalo 0.650
+
+isti matmul, us (median)          slobodan eager / compile        900 eager / compile   odnos na 900
+         256 x 576 x 576              48.3 /   52.2               71.9 /   70.2        0.976
+         256 x 576 x 192              24.1 /   27.7               38.4 /   38.7        1.010
+        256 x 576 x 1536              86.9 /   98.1              140.3 /  139.7        0.996
+        256 x 1536 x 576             100.3 /  114.7              164.1 /  163.8        0.998
+       256 x 576 x 49152            2206.0 / 2425.2             3514.0 / 3514.4        1.000
+H4: PODRZANA: isti matmul na istom taktu traje isto (do 3%)
+kernela po jednom matmul-u, eager: {'256 x 576 x 576': {'2.0': 60.0}, '256 x 576 x 192': {'2.0': 60.0}, '256 x 576 x 1536': {'1.0': 60.0}, '256 x 1536 x 576': {'1.0': 30.0}, '256 x 576 x 49152': {'1.0': 1.0}}
+kernela po jednom matmul-u, compile: {'256 x 576 x 576': {'2.0': 60.0}, '256 x 576 x 192': {'2.0': 60.0}, '256 x 576 x 1536': {'1.0': 60.0}, '256 x 1536 x 576': {'1.0': 30.0}, '256 x 576 x 49152': {'1.0': 1.0}}
+
+B) decode fp32 B1, kes 320 mesta, 16 uzastopnih tokena; prvih 16 koraka sa kompilacijom 43.5 s
+   eager rastuci     prema punom prolazu bez kesa 9.6e-07
+   eager staticki    prema punom prolazu bez kesa 9.6e-07
+   compile staticki  prema punom prolazu bez kesa 9.7e-07
+                     host p50   trajanje p50 / p90  GPU (graf)  GPU udeo  kernela
+   eager rastuci        35.96        36.37 / 50.27        6.79       19%     1157
+   eager staticki       41.52        41.93 / 58.47        7.37       18%     1374
+   compile staticki     13.23        13.60 / 18.64        5.65       42%      602
+
+B) decode fp16 B1, kes 320 mesta, 16 uzastopnih tokena; prvih 16 koraka sa kompilacijom 44.8 s
+   eager rastuci     prema punom prolazu bez kesa 2.3e-03
+   eager staticki    prema punom prolazu bez kesa 2.3e-03
+   compile staticki  prema punom prolazu bez kesa 2.0e-03
+                     host p50   trajanje p50 / p90  GPU (graf)  GPU udeo  kernela
+   eager rastuci        39.72        39.98 / 54.47        6.23       16%     1281
+   eager staticki       45.32        45.58 / 60.96        8.12       18%     1498
+   compile staticki     13.85        14.03 / 19.54        4.61       33%      602

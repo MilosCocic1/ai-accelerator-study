@@ -1,0 +1,17 @@
+# Colab Tesla T4, 19.12.2026, o2_ko_ceka.py (izostavljeno samo preuzimanje i linije profilera)
+                     host salje   trajanje p50 / p90  CUDA Graph  GPU udeo  klasa      takt eager / graf
+fp32 B1 prefill           35.61       35.97 / 42.45       22.88       64%  mesovito   1568 MHz 70 W / 1230 MHz 68 W
+fp32 B1 decode            42.17       42.39 / 49.69        6.73       16%  host       1590 MHz 40 W / 1590 MHz 58 W
+                    kontrola: 4 koraka u jednom grafu daju 6.73 ms po koraku
+                    trace decode fp32: 1157 kernela, zbir 6.02 ms, sync {'cudaDeviceSynchronize': 2} (pod profilerom)
+fp32 B4 prefill           57.21       75.02 / 77.07       73.33       98%  GPU        1065 MHz 68 W / 1050 MHz 68 W
+fp32 B4 decode            42.65       43.26 / 47.36        9.07       21%  host       1590 MHz 42 W / 1582 MHz 69 W
+fp32 B8 prefill           46.21      151.26 / 152.76      149.98       99%  GPU        975 MHz 67 W / 960 MHz 66 W
+fp32 B8 decode            59.24       59.86 / 70.06       11.66       19%  host       1590 MHz 50 W / 1455 MHz 69 W
+fp16 B1 prefill           48.11       48.21 / 55.19        9.43       20%  host       1590 MHz 50 W / 1410 MHz 67 W
+fp16 B1 decode            55.48       55.56 / 66.69        5.27        9%  host       915 MHz 33 W / 1590 MHz 63 W
+                    trace decode fp16: 1281 kernela, zbir 4.42 ms, sync {'cudaDeviceSynchronize': 2} (pod profilerom)
+fp16 B4 prefill           53.24       53.36 / 68.68       23.68       44%  host       1590 MHz 62 W / 1080 MHz 66 W
+fp16 B4 decode            45.93       46.03 / 51.64        5.87       13%  host       1590 MHz 45 W / 1590 MHz 64 W
+fp16 B8 prefill           63.40       63.49 / 78.27       48.24       76%  mesovito   1035 MHz 67 W / 960 MHz 66 W
+fp16 B8 decode            45.89       46.01 / 53.05        6.31       14%  host       1590 MHz 46 W / 1575 MHz 69 W
